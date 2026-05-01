@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Удалить товар</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background-color: #0a0a0a;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,.015) 2px, rgba(255,255,255,.015) 4px),
+        repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(255,255,255,.015) 2px, rgba(255,255,255,.015) 4px);
+      min-height: 100vh;
+      padding: 60px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-wrap { max-width: 520px; width: 100%; }
+
+    .card { background: #111; border: 1px solid #2a1414; position: relative; }
+    .card-top-line { height: 2px; background: linear-gradient(90deg, #c0392b, transparent); }
+    .corner-tl { position: absolute; top: 10px; left: 10px; width: 10px; height: 10px; border-top: 1px solid #c0392b; border-left: 1px solid #c0392b; }
+    .corner-br { position: absolute; bottom: 10px; right: 10px; width: 10px; height: 10px; border-bottom: 1px solid #c0392b; border-right: 1px solid #c0392b; }
+
+    .card-body { padding: 40px 36px 32px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+    .warning-icon {
+      width: 56px; height: 56px;
+      border: 2px solid #c0392b;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .warning-svg { width: 24px; height: 24px; fill: none; stroke: #c0392b; stroke-width: 2; }
+
+    .confirm-label {
+      font-size: 10px; letter-spacing: 4px; color: #c0392b;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
+    }
+
+    .confirm-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: #f0f0f0; letter-spacing: .5px;
+      text-align: center; margin-bottom: 10px;
+    }
+
+    .confirm-text {
+      font-size: 13px; color: #555;
+      text-align: center; line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .confirm-text span { color: #7a3030; }
+
+    .divider { width: 100%; height: 1px; background: #1e1e1e; margin-bottom: 24px; }
+
+    .actions { display: flex; gap: 10px; width: 100%; justify-content: center; }
+
+    .btn {
+      font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      padding: 11px 32px; border: 1px solid; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, color .2s, border-color .2s; background: none;
+    }
+    .btn-ghost { color: #777; border-color: #232323; }
+    .btn-ghost:hover { border-color: #444; color: #bbb; }
+    .btn-danger { background: #1a0808; color: #e05a4a; border-color: #c0392b; }
+    .btn-danger:hover { background: #c0392b; color: #f0f0f0; border-color: #c0392b; }
+  </style>
+</head>
+<body>
+
+  <div class="form-wrap">
+    <div class="card">
+      <div class="card-top-line"></div>
+      <div class="corner-tl"></div>
+      <div class="corner-br"></div>
+      <div class="card-body">
+
+        <div class="warning-icon">
+          <svg class="warning-svg" viewBox="0 0 24 24">
+            <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+        </div>
+
+        <span class="confirm-label">внимание</span>
+        <div class="confirm-title">Удалить товар?</div>
+        <div class="confirm-text">
+          Это действие <span>необратимо</span>. Товар будет удалён<br>из базы данных без возможности восстановления.
+        </div>
+
+        <div class="divider"></div>
+
+        <form method="post" style="width:100%;">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="actions">
+            <a href="{% url 'product-detail' product.pk %}" class="btn btn-ghost">← Назад</a>
+            <button type="submit" class="btn btn-danger">✕ Удалить</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

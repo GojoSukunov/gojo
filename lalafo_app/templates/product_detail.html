@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.product_name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background-color: #0a0a0a;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,.015) 2px, rgba(255,255,255,.015) 4px),
+        repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(255,255,255,.015) 2px, rgba(255,255,255,.015) 4px);
+      min-height: 100vh;
+      padding: 60px 24px;
+    }
+
+    .detail-wrap { max-width: 720px; margin: 0 auto; }
+
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+    .breadcrumb-item { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #444; }
+    .breadcrumb-sep { color: #2a2a2a; }
+    .breadcrumb-current { color: #c0392b; }
+
+    .card { background: #111; border: 1px solid #1e1e1e; position: relative; overflow: hidden; }
+    .card-top-line { height: 2px; background: linear-gradient(90deg, #c0392b, transparent); }
+    .corner-tl { position: absolute; top: 10px; left: 10px; width: 10px; height: 10px; border-top: 1px solid #c0392b; border-left: 1px solid #c0392b; }
+    .corner-br { position: absolute; bottom: 10px; right: 10px; width: 10px; height: 10px; border-bottom: 1px solid #333; border-right: 1px solid #333; }
+
+    .card-header {
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid #1a1a1a;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 16px;
+    }
+
+    .header-left { display: flex; flex-direction: column; gap: 6px; }
+    .prod-label { font-size: 10px; letter-spacing: 4px; color: #c0392b; text-transform: uppercase; font-weight: 600; }
+    .prod-name { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; color: #f0f0f0; letter-spacing: .5px; }
+    .prod-cat { font-size: 12px; color: #555; letter-spacing: 1px; margin-top: 2px; }
+
+    .price-badge {
+      background: #1a0a08; border: 1px solid #3a1a14;
+      padding: 10px 18px; display: flex;
+      flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0;
+    }
+    .price-badge-label { font-size: 9px; letter-spacing: 3px; color: #7a3a30; text-transform: uppercase; }
+    .price-badge-val { font-family: 'Rajdhani', sans-serif; font-size: 26px; font-weight: 700; color: #e05a4a; white-space: nowrap; }
+    .price-badge-cur { font-size: 12px; color: #9a5a50; font-weight: 400; }
+
+    .card-image {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.75) saturate(0.85);
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .card-body { padding: 8px 28px 20px; }
+
+    .field {
+      display: grid; grid-template-columns: 160px 1fr;
+      align-items: start; padding: 15px 0;
+      border-bottom: 1px solid #161616;
+    }
+    .field:last-child { border-bottom: none; }
+
+    .field-key { font-size: 10px; letter-spacing: 3px; color: #444; text-transform: uppercase; font-weight: 600; padding-top: 2px; }
+    .field-val { font-size: 15px; color: #ccc; line-height: 1.6; }
+    .field-val.desc { color: #aaa; font-size: 14px; line-height: 1.7; }
+
+    .owner-block { display: flex; align-items: center; gap: 10px; }
+    .owner-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #1e1e1e; border: 1px solid #2a2a2a;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif; font-size: 13px;
+      font-weight: 600; color: #888; flex-shrink: 0;
+    }
+
+    .phone-link { color: #c0392b; text-decoration: none; font-size: 15px; letter-spacing: .5px; }
+    .phone-link:hover { color: #e05a4a; }
+
+    .actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+
+    .btn {
+      font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      padding: 10px 24px; border: 1px solid; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: background .2s, color .2s, border-color .2s; background: none;
+    }
+    .btn-ghost { color: #777; border-color: #232323; }
+    .btn-ghost:hover { border-color: #444; color: #bbb; }
+    .btn-edit { color: #888; border-color: #2a2a2a; }
+    .btn-edit:hover { background: #1a1a1a; border-color: #555; color: #f0f0f0; }
+    .btn-delete { color: #7a3030; border-color: #2a1414; }
+    .btn-delete:hover { background: #1a0808; border-color: #c0392b; color: #e05a4a; }
+  </style>
+</head>
+<body>
+
+  <div class="detail-wrap">
+
+    <div class="breadcrumb">
+      <span class="breadcrumb-item">каталог</span>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-item">товары</span>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-item breadcrumb-current">{{ product.product_name }}</span>
+    </div>
+
+    <div class="card">
+      <div class="card-top-line"></div>
+      <div class="corner-tl"></div>
+      <div class="corner-br"></div>
+
+      {% if product.product_image %}
+      <img src="{{ product.product_image.url }}" class="card-image" alt="{{ product.product_name }}">
+      {% endif %}
+
+      <div class="card-header">
+        <div class="header-left">
+          <span class="prod-label">продукт</span>
+          <span class="prod-name">{{ product.product_name }}</span>
+          <span class="prod-cat">{{ category.category_name }}</span>
+        </div>
+        <div class="price-badge">
+          <span class="price-badge-label">цена</span>
+          <span class="price-badge-val">{{ product.price }} <span class="price-badge-cur">сом</span></span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="field">
+          <span class="field-key">Описание</span>
+          <span class="field-val desc">{{ product.description }}</span>
+        </div>
+
+        <div class="field">
+          <span class="field-key">Владелец</span>
+          <div class="field-val">
+            <div class="owner-block">
+              <div class="owner-avatar">
+                {{ product.owner|slice:":2"|upper }}
+              </div>
+              <span>{{ product.owner }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-key">Телефон</span>
+          <span class="field-val">
+            <a class="phone-link" href="tel:{{ product.phone_number }}">{{ product.phone_number }}</a>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="{% url 'product-list' %}" class="btn btn-ghost">← Назад</a>
+      <a href="{% url 'product-update' product.pk %}" class="btn btn-edit">✎ Изменить</a>
+      <a href="{% url 'product-delete' product.pk %}" class="btn btn-delete">✕ Удалить</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
